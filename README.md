@@ -13,6 +13,7 @@ Features: pick a schema and table, preview rows, filter on any column
 app.py                          the app
 requirements.txt                Python dependencies
 .streamlit/secrets.toml.example template for your credentials
+tests/test_app.py               tests, with a fake Databricks connection
 .gitignore                      keeps the real secrets.toml out of git
 ```
 
@@ -21,7 +22,7 @@ requirements.txt                Python dependencies
 1. Log in to your Databricks Free Edition workspace.
 2. In the left sidebar click **SQL Warehouses**, open the **Serverless Starter Warehouse**
    (or whichever warehouse you have), and go to the **Connection details** tab.
-3. Copy **Server hostname** (yours is `dbc-b244c811-1224.cloud.databricks.com`, no `https://`)
+3. Copy **Server hostname** (looks like `dbc-12345678-1234.cloud.databricks.com`, no `https://`)
    and **HTTP path** (looks like `/sql/1.0/warehouses/abc123...`).
 4. Create a personal access token: click your profile icon (top right) → **Settings** →
    **Developer** → **Access tokens** → **Manage** → **Generate new token**.
@@ -43,6 +44,15 @@ streamlit run app.py
 ```
 
 The first query can take up to a minute while the serverless warehouse starts.
+
+## Run the tests
+
+```bash
+pip install pytest
+pytest
+```
+
+They use a fake Databricks connection, so they need no account or credentials.
 
 ## 3. Deploy free on Streamlit Community Cloud
 

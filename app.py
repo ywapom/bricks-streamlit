@@ -47,12 +47,19 @@ def quote(name: str) -> str:
     return "`" + name.replace("`", "``") + "`"
 
 
+def has_credentials() -> bool:
+    try:
+        return "databricks" in st.secrets
+    except FileNotFoundError:  # Streamlit raises this when there is no secrets.toml at all.
+        return False
+
+
 # ---------- UI ----------
 
 st.title("📊 Databricks Sample Data Explorer")
 st.caption(f"Browsing the `{CATALOG}` catalog in your Databricks workspace.")
 
-if "databricks" not in st.secrets:
+if not has_credentials():
     st.error(
         "No Databricks credentials found. Add them to `.streamlit/secrets.toml` "
         "(locally) or the app's Secrets settings (Streamlit Community Cloud)."
